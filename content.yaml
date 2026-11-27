@@ -35,7 +35,9 @@
 #   dates     when, as free text, e.g. "June 2025 – Feb. 2026"
 #   roles     several `{ role, dates }` instead of one role + dates, e.g.
 #             degrees at one school, or a promotion
-#   stack     technologies used: a list of strings or `{ text, topics }`
+#   stack     technologies used: a list of strings or `{ text, topics }`.
+#             Some sections show it on the name line instead of its own
+#             line (`inline-stack-sections` in layout.typ)
 #   bullets   strings, or `{ label, text }` for a bold lead-in, or
 #             `{ label, items }` for a comma-separated list where each
 #             item is a string or `{ text, topics }`
@@ -338,4 +340,4 @@ sections:
           #     - CI/CD
           - label: "Interests:"
             id: interests
-            text: Film, game design, speedcubing (25 sec average), trombone (11 years, section leader)
+            text: Film, game design, speedcubing (20 sec average), trombone (11 years, section leader)

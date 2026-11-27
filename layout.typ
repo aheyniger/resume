@@ -86,6 +86,11 @@
 #let line-gap = 0.42em  // space between lines and between bullets
 #let section-gap = 12pt // space above each section heading
 #let entry-gap = 9pt    // space between entries in a section
+// Sections whose entries show their stack on the name line, after a bar
+// (Name | C++, Bash), instead of on a "Stack:" line of their own. An entry
+// whose name line would get too long keeps the separate line. Use () to put
+// every stack on its own line.
+#let inline-stack-sections = ("Projects",)
 
 #set document(title: data.name + " Resume", author: data.name)
 #set page(
@@ -146,6 +151,9 @@
   if "label" in item [#strong(rich(item.label)) #body] else { body }
 }
 
+// The bar between contact items, and between a name and its stack.
+#let bar = [#h(0.55em)|#h(0.55em)]
+
 // One line with content on the left and right edges.
 #let split-line(lhs, rhs) = grid(
   columns: (1fr, auto),
@@ -169,7 +177,7 @@
 }
 #let contact-line(size) = text(
   size: size,
-  visible(data.contact).map(contact-item).join[#h(0.55em)|#h(0.55em)],
+  visible(data.contact).map(contact-item).join(bar),
 )
 
 #underlined(align(center, {
@@ -197,25 +205,46 @@
 //   Stack: ...
 //   • bullets
 // An entry with dates but no role shows its dates on the first line instead.
+// With `inline-stack: true` (sections in `inline-stack-sections`), the stack
+// goes on the name line instead, as `Name (note) | C++, Bash`, as long as
+// that line still fits; otherwise it keeps its own line.
 // The first entry in a section sits right under the heading (`first: true`).
-#let entry(e, first: false) = block(above: if first { 0pt } else { entry-gap }, below: 0pt, breakable: true, {
+#let entry(e, first: false, inline-stack: false) = block(above: if first { 0pt } else { entry-gap }, below: 0pt, breakable: true, {
   // A single `role` + `dates` is shorthand for one-item `roles`.
   let roles = if "roles" in e { visible(e.roles) } else if "role" in e {
     ((role: e.role, dates: e.at("dates", default: none)),)
   } else { () }
+  // none if the entry has no stack, or its topics leave none of it.
+  let stack = if "stack" in e { join-items(e.stack) } else { none }
+
+  let name = if "name" in e {
+    let name = strong(rich(e.name))
+    if "note" in e { name += [ #rich(e.note)] }
+    name
+  }
+  let right = ()
+  if "location" in e { right.push(emph(rich(e.location))) }
+  if "dates" in e and roles.len() == 0 { right.push(rich(e.dates)) }
+  let right = right.join[, ]
+  let name-with-stack = if name != none and stack != none [#name#bar#emph(stack)]
+
+  // The heading lines, with the stack on the name line or on its own.
+  let heading(stack-inline) = {
+    if name != none { split-line(if stack-inline { name-with-stack } else { name }, right) }
+    for role in roles { split-line(emph(rich(role.role)), rich(role.at("dates", default: none))) }
+    if stack != none and not stack-inline { par[#emph[Stack:] #stack] }
+  }
 
   // The heading lines are kept on the same page as the first bullet.
-  if "name" in e or roles.len() > 0 or "stack" in e { block(sticky: true, breakable: false, below: line-gap, {
-    if "name" in e {
-      let name = strong(rich(e.name))
-      if "note" in e { name += [ #emph(rich(e.note))] }
-      let right = ()
-      if "location" in e { right.push(emph(rich(e.location))) }
-      if "dates" in e and roles.len() == 0 { right.push(rich(e.dates)) }
-      split-line(name, right.join[, ])
-    }
-    for role in roles { split-line(emph(rich(role.role)), rich(role.at("dates", default: none))) }
-    if "stack" in e { par[#emph[Stack:] #join-items(e.stack)] }
+  if name != none or roles.len() > 0 or stack != none { block(sticky: true, breakable: false, below: line-gap, {
+    if inline-stack and name-with-stack != none {
+      // Inline only if the name, stack, and whatever is on the right (plus
+      // the gap split-line puts between them) fit on one line.
+      layout(region => {
+        let right-width = if right == none { 0pt } else { measure(right).width + 1em.to-absolute() }
+        heading(measure(name-with-stack).width + right-width <= region.width)
+      })
+    } else { heading(false) }
   }) }
 
   let bullets = visible(e.at("bullets", default: ()))
@@ -229,11 +258,21 @@
   sections = version.sections.map(t => sections.find(s => s.title == t)).filter(s => s != none)
 }
 
+// A misspelled title in `inline-stack-sections` would otherwise do nothing.
+#for title in inline-stack-sections {
+  assert(
+    data.sections.any(s => s.title == title),
+    message: "layout.typ, inline-stack-sections: no section is titled '" + title + "' (sections: "
+      + data.sections.map(s => s.title).join(", ") + ")",
+  )
+}
+
 #for section in sections {
   let entries = visible(section.entries)
   if entries.len() > 0 {
     section-heading(section.title)
-    for (i, e) in entries.enumerate() { entry(e, first: i == 0) }
+    let inline-stack = section.title in inline-stack-sections
+    for (i, e) in entries.enumerate() { entry(e, first: i == 0, inline-stack: inline-stack) }
   }
 }
 

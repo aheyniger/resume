@@ -56,7 +56,8 @@ Keep new content consistent with what's there:
   printed lines at most.
 - **Stack lines:** 3–5 items, the technologies that matter most, spelled
   officially (Node.js, PostgreSQL). Keep the names consistent with the Skills
-  section.
+  section. In Projects the stack goes on the name line, and one too long to
+  fit falls back to its own line, so check the render after changing one.
 - **Tailoring:** use `topics`, `omit`, `variants`, `include`, and `exclude`
   rather than copying entries. An item whose topics no version selects (like
   `course_project`) appears only in versions with `topics: all`.

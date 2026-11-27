@@ -50,7 +50,7 @@ versions:
     publish: false
 
   one-pager:
-    include: [spacex, sst]
+    include: [spacex, sst, rover]
     topics: [important, concise, systems]
     publish: false
     max-pages: 1
