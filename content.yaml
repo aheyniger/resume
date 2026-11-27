@@ -83,15 +83,17 @@ sections:
         stack: [C++, Python]
         bullets:
           - >-
-            Ported and adapted core systems infrastructure code to support a
-            new hardware platform, enabling compatibility for safety-critical
-            spaceflight software
+            Developed safety-critical spaceflight software for SpaceX's Dragon 2 capsule under strict
+            reliability and correctness standards
           - >-
-            Implemented support for a networked, Ethernet-based data-sharing
-            subsystem on the new hardware platform
+            Adapted quorum-based data-sharing systems to be compatible with new hardware architectures
+          - >-
+            Worked with state-of-the-art testing, telemetry, and CI systems
           - >-
             Extended existing continuous integration/testing pipelines with new
             hardware calibration checks
+          - >-
+            Collaborated with junior- and senior-level engineers on important engineering decisions
           # - >-
           #   Collaborated with a fast-paced engineering team to deliver
           #   safety-critical software for human spaceflight, working within
@@ -105,16 +107,23 @@ sections:
         dates: June 2025 – Feb. 2026
         stack: [C++, Java, AWS (IoT Core, S3), Bash, Android, Ubuntu]
         bullets:
-          - >-
-            Redesigned the crane guidance system's material tracking from two
-            fixed locations to a dynamic "lifting list"; wrote 4,000+ lines of
-            new C++ (Linux) and Java (Android), refactored 10,000+ lines of
-            existing code
+          - text: >-
+              Redesigned the crane guidance system's material tracking from two
+              fixed locations to a dynamic "lifting list"; wrote 4,000+ lines of
+              new C++ (Linux) and Java (Android), refactored 10,000+ lines of
+              existing code
+            variants:
+              concise: 
+                Redesigned crane guidance system's material tracking from two
+                fixed locations to a dynamic list of items
           - text: >-
               Designed JSON schema and MQTT topic structure for inter-device
               communication; built data structures for efficient list navigation
               and material targeting
             omit: [concise]
+            # variants:
+            #   concise:
+            #     Designed JSON schema and MQTT topic structure for inter-device communication
           - text: >-
               Built UI/UX features for both the Qt-based crane operator interface
               and the Android operator app using Android Studio and Gradle
@@ -176,17 +185,17 @@ sections:
               - { text: Systems & Network Administration, topics: [systems, webdev] }
               - { text: AI Game Programming, topics: [gamedev] }
               - { text: Game Design Studio, topics: [gamedev] }
-              - { text: Reinforcement Learning, topics: [ai, ml, systems, gamedev] }
+              - { text: Reinforcement Learning, topics: [ai-ml, systems, gamedev, good-classes] }
               - { text: Foundations of Electrical Engineering, topics: [robotics] }
               - Advanced Algorithms
               - Theory of Computation
               # - { text: Advanced Software Engineering, topics: [] }
-              - { text: Distributed Systems, topics: [systems, webdev] }
-              - { text: Software Performance Engineering, topics: [systems, gamedev] }
+              - { text: Distributed Systems, id: distributed, topics: [systems, webdev, good-classes] }
+              - { text: Software Performance Engineering, topics: [systems, gamedev, good-classes] }
               - { text: Mobile Robotics, topics: [robotics] }
               - { text: Computer Graphics, topics: [gamedev] }
-              - { text: Operating System Design, topics: [systems] }
-              - { text: Parallel Computing, topics: [systems] }
+              - { text: Operating System Design, topics: [systems, good-classes] }
+              - { text: Parallel Computing, topics: [systems, good-classes] }
 
 # ================================================================
 # -------------------------- PROJECTS ----------------------------
@@ -278,28 +287,40 @@ sections:
   - title: Skills & Interests
     entries:
       - bullets:
-          - label: "Languages:"
+          # - label: "Languages:"
+          #   items:
+          #     - C++
+          #     - Java
+          #     # - TypeScript
+          #     # - JavaScript
+          #     - TypeScript/JavaScript
+          #     - Python
+          #     - Bash
+          #     # - { text: SQL, topics: [webdev] }
+          #     - { text: PostgreSQL, topics: [] }
+          #     - Rust
+          - label: "Languages (Proficient):"
             items:
               - C++
               - Java
-              # - TypeScript
-              # - JavaScript
               - TypeScript/JavaScript
               - Python
               - Bash
-              # - { text: SQL, topics: [webdev] }
-              - { text: PostgreSQL, topics: [] }
+          - label: "Languages (Familiar):"
+            items:
+              - Go
+              - PostgreSQL
               - Rust
           - label: "Frameworks & Libraries:"
             items:
-              - { text: Next.js, topics: [webdev] }
-              - { text: React, topics: [webdev] }
-              - Boost
+              - { text: Next.js, id: next, topics: [webdev] }
+              - { text: React, id: react, topics: [webdev] }
+              - { text: Boost, id: boost, topics: [systems] }
               - { text: Android SDK, topics: [mobile_dev] }
-              - { text: WebGL, topics: [webdev, gamedev] }
-              - { text: Qt, topics: [systems]}
-              - { text: MQTT, topics: [systems]}
-              - { text: ROS 2, topics: [robotics] }
+              - { text: WebGL, id: webgl, topics: [webdev, gamedev] }
+              - { text: Qt, id: qt, topics: [systems]}
+              - { text: MQTT, id: mqtt, topics: [systems]}
+              - { text: ROS2, id: ros2, topics: [robotics] }
           - label: "Tools & Platforms:"
             items:
               - AWS (IoT Core, S3)

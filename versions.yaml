@@ -51,6 +51,6 @@ versions:
 
   one-pager:
     include: [spacex, sst]
-    topics: [important, concise]
+    topics: [important, concise, systems]
     publish: false
     max-pages: 1
