@@ -6,15 +6,17 @@
 # Per version:
 #   topics    which items to include by topic: `all`, or a list of topics.
 #             Items with no `topics` in content.yaml are always included.
-#             Also picks which `variants` wording an item uses.
+#             Also picks which `variants` wording an item uses, and leaves
+#             out items whose `omit` lists one of these topics.
 #   include   optional: ids of items in content.yaml to show even though
 #             `topics` leaves them out, e.g. [dht]. An item only appears if
 #             the items around it do too, so including a bullet won't bring
 #             in an entry that's left out.
 #   exclude   optional: ids of items in content.yaml to leave out, e.g.
 #             [interests], even if `topics` (or `topics: all`) selects them.
-#             `include` and `exclude` win over `topics`; an id in both
-#             stops the build. Only `hide: true` wins over `include`.
+#             `include` and `exclude` win over `topics` and `omit`; an id
+#             in both stops the build. Only `hide: true` wins over
+#             `include`.
 #   sections  optional: section titles in the order to show them (others
 #             are dropped). Leave it out to use the order in content.yaml.
 #   max-pages optional: the most pages this version may take. Going over
@@ -38,10 +40,10 @@ versions:
     topics: all
 
   robotics:
-    topics: [robotics, systems]
+    topics: [robotics, systems, important]
 
   webdev:
-    topics: [webdev]
+    topics: [webdev, important]
 
   gamedev:
     topics: [gamedev]
@@ -49,6 +51,6 @@ versions:
 
   one-pager:
     include: [spacex, sst]
-    topics: []
+    topics: [important, concise]
     publish: false
     max-pages: 1

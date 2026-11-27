@@ -97,14 +97,16 @@ in `content.yaml`. Items without topics appear everywhere; items with topics onl
 appear in versions whose `topics` in `versions.yaml` include one of them. To add
 a version, add an entry under `versions:` in `versions.yaml`.
 
-Three more tools for tailoring (details in the comments at the top of each
-file):
+More tools for tailoring (details in the comments at the top of each file):
 
-- **Leaving things out or bringing them in:** give an item an `id` in
+- **Leaving things out by topic:** `omit: [concise]` on an item leaves it out
+  of versions that select `concise`, even if its `topics` match, e.g. to drop
+  some bullets from a shorter version. Versions with `topics: all` ignore it.
+- **Leaving things out or bringing them in by id:** give an item an `id` in
   `content.yaml`, then list it under a version's `exclude`, e.g.
   `exclude: [interests]`, to leave it out, or under `include` to show it even
-  though the version's topics don't select it. Both win over `topics`, and
-  an id in both lists stops the build.
+  though the version's topics don't select it. Both win over `topics` and
+  `omit`, and an id in both lists stops the build.
 - **Different wording:** give an item `variants`, wordings keyed by topic. A
   version uses the first one whose topic it selects, otherwise the plain `text`.
 - **Page limit:** give a version `max-pages: 1`. Going over fails the build;
@@ -116,8 +118,9 @@ quotes and apostrophes come out curly.
 
 These stop the build with a message saying where the problem is: misspelled
 field names, an id used twice, and, in `versions.yaml`, topics, section names,
-or `include`/`exclude` ids that don't appear in `content.yaml`. So does a variant for a
-topic no version selects, since it could never be shown.
+or `include`/`exclude` ids that don't appear in `content.yaml`. So does a
+variant or `omit` for a topic no version selects, since it could never take
+effect.
 
 ## Publishing
 

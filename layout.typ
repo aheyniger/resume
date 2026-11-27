@@ -45,8 +45,10 @@
 //   2. Its `id` in the version's `exclude` list hides it, and in its
 //      `include` list shows it, whatever its topics. (checks.typ stops the
 //      build if an id is in both.)
-//   3. Otherwise it shows if it has no `topics`, or one of them is selected
-//      by the version.
+//   3. Otherwise, it's hidden if the version selects one of its `omit`
+//      topics. Versions with `topics: all` ignore `omit`.
+//   4. Otherwise, it shows if it has no `topics`, or the version selects
+//      one of them.
 // An item only appears if the items around it do too: including a bullet
 // doesn't bring in an entry its topics leave out.
 #let included(it) = {
@@ -55,8 +57,10 @@
   let id = it.at("id", default: none)
   if id != none and id in version-exclude { return false }
   if id != none and id in version-include { return true }
+  if version-topics == "all" { return true }
+  if it.at("omit", default: ()).any(t => t in version-topics) { return false }
   let topics = it.at("topics", default: ())
-  version-topics == "all" or topics.len() == 0 or topics.any(t => t in version-topics)
+  topics.len() == 0 or topics.any(t => t in version-topics)
 }
 #let visible(items) = items.filter(included)
 

@@ -5,7 +5,7 @@
 #let fail(file, path, message) = assert(false, message: file + ", " + path + ": " + message)
 
 // Fields every item may have, on top of its own.
-#let common-fields = ("hide", "topics", "id")
+#let common-fields = ("hide", "topics", "omit", "id")
 
 // The fields each kind of item may have. `variants` (other wordings of
 // `text`, by topic) is allowed wherever `text` is.
@@ -49,6 +49,7 @@
   check-type(file, path, obj, "hide", bool, "true or false")
   check-type(file, path, obj, "id", str, "a single word")
   check-list-of-strings(file, path, obj, "topics")
+  check-list-of-strings(file, path, obj, "omit")
   if "variants" in obj {
     if "text" not in obj { fail(file, path, "has 'variants' but no 'text' to fall back on") }
     check-type(file, path, obj, "variants", dictionary, "a set of `topic: wording` lines")
@@ -120,9 +121,9 @@
 
 #let content-ids(data) = collect(data, d => if "id" in d { (d.id,) } else { () })
 
-// Every topic used anywhere in the content, as `topics` or as a variant.
+// Every topic used anywhere in the content, as `topics`, `omit`, or a variant.
 #let content-topics(data) = collect(data, d => {
-  let found = d.at("topics", default: ())
+  let found = d.at("topics", default: ()) + d.at("omit", default: ())
   if "variants" in d { found += d.variants.keys() }
   found
 }).dedup()
@@ -254,6 +255,19 @@
     for topic in item.variants.keys() {
       if topic not in selected {
         fail("content.yaml", "variant of " + preview(item), "topic '" + topic + "' isn't selected by any version in versions.yaml")
+      }
+    }
+  }
+
+  // Likewise an `omit` topic no version selects could never leave anything
+  // out.
+  for item in collect(data, d => if "omit" in d { (d,) } else { () }) {
+    for topic in item.omit {
+      if topic not in selected {
+        let what = if "text" in item { preview(item) } else {
+          item.at("name", default: item.at("title", default: item.at("role", default: "an item")))
+        }
+        fail("content.yaml", "omit on " + what, "topic '" + topic + "' isn't selected by any version in versions.yaml")
       }
     }
   }

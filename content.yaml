@@ -9,9 +9,14 @@
 # it only appears in versions from versions.yaml that select one of its topics.
 # Anything without topics appears in every version.
 #
+# `omit` is the opposite: with `omit: [concise]`, it's left out of versions
+# that select concise, even if its `topics` match. Handy for a shorter
+# version that drops some bullets or entries. Versions with `topics: all`
+# ignore it.
+#
 # Give any of them an `id` (a short name you make up, used once) so a version
 # can leave it out with `exclude: [that-id]`, or bring it in despite its
-# topics with `include: [that-id]`. Both win over topics.
+# topics with `include: [that-id]`. Both win over `topics` and `omit`.
 #
 # Anything with `text` can also have `variants`, other wordings by topic:
 #   text: Default wording
@@ -36,7 +41,7 @@
 #             item is a string or `{ text, topics }`
 #
 # Private details: an item can be just `private: <key>` (plus `hide`,
-# `topics`, `id`), and its fields come from private.yaml under that key.
+# `topics`, `omit`, `id`), and its fields come from private.yaml under that key.
 # It only appears in `./scripts/build.sh --private` builds, so it never
 # reaches GitHub.
 #
@@ -105,13 +110,16 @@ sections:
             fixed locations to a dynamic "lifting list"; wrote 4,000+ lines of
             new C++ (Linux) and Java (Android), refactored 10,000+ lines of
             existing code
-          - >-
-            Designed JSON schema and MQTT topic structure for inter-device
-            communication; built data structures for efficient list navigation
-            and material targeting
-          - >-
-            Built UI/UX features for both the Qt-based crane operator interface
-            and the Android operator app using Android Studio and Gradle
+          - text: >-
+              Designed JSON schema and MQTT topic structure for inter-device
+              communication; built data structures for efficient list navigation
+              and material targeting
+            omit: [concise]
+          - text: >-
+              Built UI/UX features for both the Qt-based crane operator interface
+              and the Android operator app using Android Studio and Gradle
+            variants:
+              concise: Used Android Studio and Gradle to build UI/UX features for Android-based operator app
           - >-
             Migrated the entire system to AWS IoT Core as MQTT broker;
             implemented mTLS authentication with device-bound security
