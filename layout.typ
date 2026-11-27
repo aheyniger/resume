@@ -33,19 +33,28 @@
 #let version = config.versions.at(version-name)
 #let version-topics = version.at("topics", default: "all")
 #let version-exclude = version.at("exclude", default: ())
+#let version-include = version.at("include", default: ())
 #let max-pages = version.at("max-pages", default: none)
 // build.sh passes strict=true for real builds, which turns going over
 // `max-pages` into an error. Previews and `--watch` leave it off and mark the
 // extra pages instead, so you can see what to cut.
 #let strict = sys.inputs.at("strict", default: "false") == "true"
 
-// An item is shown unless its `id` is in the version's `exclude` list, it has
-// `hide: true`, or it has `topics` and none of them are selected by the
-// current version. Items without topics always show.
+// Whether an item is shown, decided in this order:
+//   1. `hide: true` hides it in every version.
+//   2. Its `id` in the version's `exclude` list hides it, and in its
+//      `include` list shows it, whatever its topics. (checks.typ stops the
+//      build if an id is in both.)
+//   3. Otherwise it shows if it has no `topics`, or one of them is selected
+//      by the version.
+// An item only appears if the items around it do too: including a bullet
+// doesn't bring in an entry its topics leave out.
 #let included(it) = {
   if type(it) != dictionary { return true }
-  if it.at("id", default: none) in version-exclude { return false }
   if it.at("hide", default: false) { return false }
+  let id = it.at("id", default: none)
+  if id != none and id in version-exclude { return false }
+  if id != none and id in version-include { return true }
   let topics = it.at("topics", default: ())
   version-topics == "all" or topics.len() == 0 or topics.any(t => t in version-topics)
 }

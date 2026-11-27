@@ -10,7 +10,8 @@
 # Anything without topics appears in every version.
 #
 # Give any of them an `id` (a short name you make up, used once) so a version
-# can leave it out with `exclude: [that-id]`.
+# can leave it out with `exclude: [that-id]`, or bring it in despite its
+# topics with `include: [that-id]`. Both win over topics.
 #
 # Anything with `text` can also have `variants`, other wordings by topic:
 #   text: Default wording
@@ -69,6 +70,8 @@ sections:
       # - name: SpaceX (Space Exploration Technologies Corp)
       - name: SpaceX
         # note: (NDA-Protected)
+        id: spacex
+        topics: [robotics, systems, important]
         location: Hawthorne, CA
         role: Dragon Flight Software, Software Engineering Intern
         dates: June 2026 – Aug. 2026
@@ -90,6 +93,8 @@ sections:
           #   strict reliability and correctness standards
 
       - name: Structural Steel Technologies
+        id: sst
+        topics: [robotics, systems, important]
         location: Nazareth, PA
         role: Software Engineering Intern (sole developer)
         dates: June 2025 – Feb. 2026
@@ -121,6 +126,8 @@ sections:
             performed codebase and environment cleanup across the full system
 
       - name: Lehigh University
+        id: engr010
+        topics: [robotics]
         location: Bethlehem, PA
         roles:
           - role: Head Teaching Assistant
@@ -179,6 +186,7 @@ sections:
   - title: Projects
     entries:
       - name: Mars Rover (University Rover Challenge)
+        id: rover
         topics: [robotics]
         roles:
           - role: Lead Software Engineer
@@ -198,6 +206,7 @@ sections:
           - Onboarded and mentored new team members; assigned and guided development tasks
 
       - name: Miniature Driverless Car
+        id: capstone
         note: (Undergrad capstone)
         topics: [robotics]
         role: Software Engineer, Hardware Maintenance
@@ -213,6 +222,7 @@ sections:
             calibration
 
       - name: Distributed Hash Table
+        id: dht
         note: (Graduate course project)
         topics: [systems, webdev, course_project]
         dates: Jan. 2026 – May 2026
@@ -230,6 +240,7 @@ sections:
             Added Paxos consensus for fault tolerance
 
       - name: Full Stack Messaging App
+        id: cse216
         note: (Undergrad course project)
         topics: [webdev, course_project]
         role: Team Lead, Full-stack Development
@@ -243,6 +254,7 @@ sections:
             the full stack
 
       - name: Simple Interpreted Language
+        id: interpreter
         topics: [course_project]
         stack: [Rust]
         dates: Fall 2023

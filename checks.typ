@@ -206,7 +206,7 @@
 
   for (name, version) in config.versions.pairs() {
     let path = "versions > " + name
-    check-fields(file, path, version, ("topics", "exclude", "sections", "max-pages", "build", "publish"))
+    check-fields(file, path, version, ("topics", "include", "exclude", "sections", "max-pages", "build", "publish"))
     check-type(file, path, version, "max-pages", int, "a whole number")
     if version.at("max-pages", default: 1) < 1 { fail(file, path, "'max-pages' must be at least 1") }
     check-type(file, path, version, "build", bool, "true or false")
@@ -215,10 +215,17 @@
       fail(file, path, "has 'build: false' and 'publish: true'; a version that isn't built can't be published")
     }
 
-    check-list-of-strings(file, path, version, "exclude")
-    for id in version.at("exclude", default: ()) {
-      if id not in known-ids {
-        fail(file, path, "excluded id '" + id + "' isn't on anything in content.yaml (ids: " + known-ids.join(", ") + ")")
+    for (key, word) in (("include", "included"), ("exclude", "excluded")) {
+      check-list-of-strings(file, path, version, key)
+      for id in version.at(key, default: ()) {
+        if id not in known-ids {
+          fail(file, path, word + " id '" + id + "' isn't on anything in content.yaml (ids: " + known-ids.join(", ") + ")")
+        }
+      }
+    }
+    for id in version.at("include", default: ()) {
+      if id in version.at("exclude", default: ()) {
+        fail(file, path, "id '" + id + "' is in both 'include' and 'exclude'; list it in only one")
       }
     }
 

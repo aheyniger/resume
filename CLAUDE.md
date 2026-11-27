@@ -57,8 +57,8 @@ Keep new content consistent with what's there:
 - **Stack lines:** 3–5 items, the technologies that matter most, spelled
   officially (Node.js, PostgreSQL). Keep the names consistent with the Skills
   section.
-- **Tailoring:** use `topics`, `variants`, and `exclude` rather than
-  copying entries. An item whose topics no version selects (like
+- **Tailoring:** use `topics`, `variants`, `include`, and `exclude` rather
+  than copying entries. An item whose topics no version selects (like
   `course_project`) appears only in versions with `topics: all`.
 - Never invent experience, numbers, or skills. Ask Anders instead.
 

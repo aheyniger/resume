@@ -31,6 +31,7 @@
 - Fix/redo comments throughout app
     - make sure to make them more frequent in places like layout.typ which really requires everything to be explained
 - Fix/redo readme
+    - Tell a new claude session to ignore the current readme and create a new readme from scratch, and then see how it compares. may also be good to ask other LLMs to try the same
 - make this work on mac/linux, including better error messages and shit
     - one example is how we specifically refer to winget for typst version and shit
 
